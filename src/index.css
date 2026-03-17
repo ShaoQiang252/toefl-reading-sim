@@ -1,0 +1,101 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   TOEFL 2026 Reading Simulator — Design System
+   Warm minimal palette · FAF9F7 base · #C96442 accent
+   ============================================================ */
+
+@layer base {
+  :root {
+    /* Warm-white backgrounds */
+    --background: 40 33% 98%;       /* #FAF9F7 */
+    --foreground: 0 0% 10%;         /* #1A1A1A */
+    --card: 40 20% 99%;             /* #FDFCFB */
+    --card-foreground: 0 0% 10%;
+    --popover: 40 20% 99%;
+    --popover-foreground: 0 0% 10%;
+
+    /* Primary = warm dark */
+    --primary: 0 0% 12%;            /* #1F1F1F */
+    --primary-foreground: 40 33% 98%;
+
+    /* Secondary = warm gray */
+    --secondary: 30 8% 93%;         /* #EDE9E5 */
+    --secondary-foreground: 0 0% 15%;
+
+    /* Muted = lighter warm gray */
+    --muted: 30 10% 95%;            /* #F2EFEC */
+    --muted-foreground: 0 0% 42%;   /* #6B6B6B */
+
+    /* Accent = terracotta/orange-brown */
+    --accent: 16 56% 52%;           /* #C96442 */
+    --accent-foreground: 0 0% 100%;
+
+    /* Destructive */
+    --destructive: 0 65% 48%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Borders & inputs */
+    --border: 30 10% 90%;           /* #E8E5E0 */
+    --input: 30 10% 88%;            /* #E2DEDA */
+    --ring: 16 56% 52%;             /* Matches accent */
+
+    --radius: 10px;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+    letter-spacing: 0.01em;
+    color: #1A1A1A;
+  }
+}
+
+/* Subtle entrance animation used throughout */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fadeInUp {
+  animation: fadeInUp 0.25s cubic-bezier(0.25, 0.1, 0.25, 1) both;
+}
+
+/* Staggered children entrance */
+.stagger-children > * {
+  animation: fadeInUp 0.25s cubic-bezier(0.25, 0.1, 0.25, 1) both;
+}
+.stagger-children > *:nth-child(1) { animation-delay: 0ms; }
+.stagger-children > *:nth-child(2) { animation-delay: 40ms; }
+.stagger-children > *:nth-child(3) { animation-delay: 80ms; }
+.stagger-children > *:nth-child(4) { animation-delay: 120ms; }
+.stagger-children > *:nth-child(5) { animation-delay: 160ms; }
+
+/* Soft card shadow */
+.shadow-card {
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 4px 12px rgba(0,0,0,0.03);
+}
+
+/* Timer pulse when low */
+@keyframes gentlePulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+.animate-gentle-pulse {
+  animation: gentlePulse 1.5s ease-in-out infinite;
+}
